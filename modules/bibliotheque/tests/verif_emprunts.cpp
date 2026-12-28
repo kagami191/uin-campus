@@ -50,15 +50,15 @@ int main()
     const year_month_day lendemainEcheance{2026y / December / 16};
 
     // 1. Cas nominal : 3 emprunts étudiants autorisés (quota = 3)
-    gestionnaire.emprunter("ETU-01", TypeUsager::Etudiant, "978-1", "INV-1", j0);
-    gestionnaire.emprunter("ETU-01", TypeUsager::Etudiant, "978-2", "INV-2", j0);
-    gestionnaire.emprunter("ETU-01", TypeUsager::Etudiant, "978-3", "INV-3", j0);
+    gestionnaire.emprunter("ETU-01", TypeUsager::Etudiant, "978000000001", "INV-1", j0);
+    gestionnaire.emprunter("ETU-01", TypeUsager::Etudiant, "978000000002", "INV-2", j0);
+    gestionnaire.emprunter("ETU-01", TypeUsager::Etudiant, "978000000003", "INV-3", j0);
     toutOk &= verifier("Quota étudiant atteint exactement (3 actifs)",
                        gestionnaire.nombreEmpruntsActifs("ETU-01") == 3);
 
     // 2. Cas d'erreur : 4e emprunt refusé
     toutOk &= verifierException<std::domain_error>("Dépassement du quota étudiant refusé", [&] {
-        gestionnaire.emprunter("ETU-01", TypeUsager::Etudiant, "978-4", "INV-4", j0);
+        gestionnaire.emprunter("ETU-01", TypeUsager::Etudiant, "978000000004", "INV-4", j0);
     });
 
     // 3. Cas d'erreur : retour d'un exemplaire non emprunté refusé
@@ -82,7 +82,7 @@ int main()
 
     // 7. Cas d'erreur : nouvel emprunt pendant la suspension refusé
     toutOk &= verifierException<std::domain_error>("Emprunt refusé pendant suspension", [&] {
-        gestionnaire.emprunter("ETU-01", TypeUsager::Etudiant, "978-5", "INV-5", lendemainEcheance);
+        gestionnaire.emprunter("ETU-01", TypeUsager::Etudiant, "978000000005", "INV-5", lendemainEcheance);
     });
 
     return toutOk ? 0 : 1;

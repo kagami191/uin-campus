@@ -1,6 +1,7 @@
 #pragma once
 
 #include "uincampus/bibliotheque/ReglesEmprunt.hpp"
+#include "uincampus/bibliotheque/Types.hpp"
 #include <chrono>
 #include <optional>
 #include <string>
@@ -13,17 +14,16 @@ class Emprunt {
 public:
     using Date = std::chrono::year_month_day;
 
-    Emprunt(std::string identifiantUsager,
+  Emprunt(std::string identifiantUsager,
             TypeUsager typeUsager,
-            std::string isbn,
-            std::string numeroInventaire,
+            Isbn isbn,
+            NumeroInventaire numeroInventaire,
             Date dateEmprunt,
-            Date dateEcheance);
-
+            Date dateEcheance); 
     [[nodiscard]] const std::string& identifiantUsager() const noexcept { return identifiantUsager_; }
     [[nodiscard]] TypeUsager typeUsager() const noexcept { return typeUsager_; }
-    [[nodiscard]] const std::string& isbn() const noexcept { return isbn_; }
-    [[nodiscard]] const std::string& numeroInventaire() const noexcept { return numeroInventaire_; }
+    [[nodiscard]] const Isbn& isbn() const noexcept { return isbn_; }
+    [[nodiscard]] const NumeroInventaire& numeroInventaire() const noexcept { return numeroInventaire_; }
     [[nodiscard]] Date dateEmprunt() const noexcept { return dateEmprunt_; }
     [[nodiscard]] Date dateEcheance() const noexcept { return dateEcheance_; }
     [[nodiscard]] std::optional<Date> dateRetour() const noexcept { return dateRetour_; }
@@ -39,8 +39,8 @@ public:
 private:
     std::string identifiantUsager_;
     TypeUsager typeUsager_{TypeUsager::Etudiant};
-    std::string isbn_;
-    std::string numeroInventaire_;
+    Isbn isbn_;
+    NumeroInventaire numeroInventaire_;
     Date dateEmprunt_{};
     Date dateEcheance_{};
     std::optional<Date> dateRetour_{};

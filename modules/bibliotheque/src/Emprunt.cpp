@@ -18,8 +18,8 @@ namespace {
 
 Emprunt::Emprunt(std::string identifiantUsager,
                  TypeUsager typeUsager,
-                 std::string isbn,
-                 std::string numeroInventaire,
+                 Isbn isbn,
+                 NumeroInventaire numeroInventaire,
                  Date dateEmprunt,
                  Date dateEcheance)
     : identifiantUsager_{std::move(identifiantUsager)},
@@ -29,8 +29,8 @@ Emprunt::Emprunt(std::string identifiantUsager,
       dateEmprunt_{dateEmprunt},
       dateEcheance_{dateEcheance}
 {
-    if (identifiantUsager_.empty() || isbn_.empty() || numeroInventaire_.empty()) {
-        throw std::invalid_argument("Emprunt : identifiants obligatoires non vides");
+    if (identifiantUsager_.empty()) {
+        throw std::invalid_argument("Emprunt : identifiant usager obligatoire non vide");
     }
 
     const auto debut = versSysDays(dateEmprunt_);
@@ -38,6 +38,7 @@ Emprunt::Emprunt(std::string identifiantUsager,
     if (echeance < debut) {
         throw std::invalid_argument("Emprunt : date d'échéance antérieure à la date d'emprunt");
     }
+
 }
 
 void Emprunt::enregistrerRetour(Date dateRetour)

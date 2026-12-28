@@ -99,7 +99,7 @@ void GestionnaireEmprunts::emprunter(std::string identifiantUsager,
 
     const bool exemplaireDejaEmprunte = std::any_of(
         emprunts_.begin(), emprunts_.end(), [&numeroInventaire](const Emprunt& emprunt) {
-            return emprunt.estEnCours() && emprunt.numeroInventaire() == numeroInventaire;
+            return emprunt.estEnCours() && emprunt.numeroInventaire().valeur() == numeroInventaire;
         });
     if (exemplaireDejaEmprunte) {
         throw std::domain_error("GestionnaireEmprunts : exemplaire déjà emprunté");
@@ -111,12 +111,13 @@ void GestionnaireEmprunts::emprunter(std::string identifiantUsager,
     }
 
     const Date dateEcheance{debut + regles.dureeEmprunt};
-    emprunts_.emplace_back(std::move(identifiantUsager),
-                           typeUsager,
-                           std::move(isbn),
-                           std::move(numeroInventaire),
-                           dateEmprunt,
-                           dateEcheance);
+    emprunts_.emplace_back(
+    std::move(identifiantUsager),
+    typeUsager,
+    Isbn{std::move(isbn)},
+    NumeroInventaire{std::move(numeroInventaire)},
+    dateEmprunt,
+    dateEcheance);
 }
 
 int GestionnaireEmprunts::rendre(std::string_view numeroInventaire, Date dateRetour)
@@ -127,7 +128,7 @@ int GestionnaireEmprunts::rendre(std::string_view numeroInventaire, Date dateRet
 
     const auto it = std::find_if(
         emprunts_.begin(), emprunts_.end(), [numeroInventaire](const Emprunt& emprunt) {
-            return emprunt.estEnCours() && emprunt.numeroInventaire() == numeroInventaire;
+            return emprunt.estEnCours() && emprunt.numeroInventaire().valeur() == numeroInventaire;
         });
 
     if (it == emprunts_.end()) {

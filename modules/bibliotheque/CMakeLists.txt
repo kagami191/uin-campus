@@ -1,6 +1,7 @@
 add_library(uincampus_bibliotheque
     src/Emprunt.cpp
     src/GestionnaireEmprunts.cpp
+    src/Types.cpp
 )
 
 target_include_directories(uincampus_bibliotheque
