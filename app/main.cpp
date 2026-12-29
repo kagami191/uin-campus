@@ -1,4 +1,10 @@
 #include "uincampus/uincampus.hpp"
+#include "Menu.hpp"
+#include "uincampus/bibliotheque/PersistanceBibliotheque.hpp"
+#include <exception>
+#include <filesystem>
+#include <iostream>
+
 #include <cstdlib>
 #include <format>
 #include <print>
@@ -10,6 +16,8 @@
 namespace {
 
 enum class Suite { Continuer, Terminer, Erreur };
+std::filesystem::path dossierDonnees = "donnees";
+bool modeMenu = false;
 
 void afficherAide()
 {
@@ -23,10 +31,23 @@ void afficherAide()
     if (arguments.size() <= 1) {
         return Suite::Continuer;
     }
-    for (const std::string_view option : arguments.subspan(1)) {
+    for (std::size_t i = 1; i < arguments.size(); ++i) {
+        const std::string_view option = arguments[i];
         if (option == "--version") {
             std::println("{}", uin::informationsConstruction());
             return Suite::Terminer;
+        }
+        if (option == "--donnees") {
+            if (i + 1 >= arguments.size()) {
+                std::println(stderr, "Option --donnees attend un dossier");
+                return Suite::Erreur;
+            }
+            dossierDonnees = arguments[++i];
+            continue;
+        }
+        if (option == "--menu") {
+            modeMenu = true;
+            continue;
         }
         if (option == "--aide") {
             afficherAide();
@@ -51,7 +72,22 @@ int main(int argc, char* argv[])
     switch (traiterOptions(std::span{argv, static_cast<std::size_t>(argc)})) {
         case Suite::Terminer: return EXIT_SUCCESS;
         case Suite::Erreur: return EXIT_FAILURE;
-        case Suite::Continuer: break;
+        case Suite::Continuer:
+            if (modeMenu) {
+                const uin::bibliotheque::VerificateurMatricule matricule_connu =
+                    [](const std::string&) { return true; };
+                try {
+                    uin::bibliotheque::executer_menu(
+                        std::cin, std::cout, dossierDonnees, matricule_connu, false);
+                    return EXIT_SUCCESS;
+                } catch (const uin::bibliotheque::EntreeInterrompue&) {
+                    return EXIT_SUCCESS;
+                } catch (const std::exception& ex) {
+                    std::cerr << "Erreur : " << ex.what() << '\n';
+                    return EXIT_FAILURE;
+                }
+            }
+            break;
     }
 
     std::println("UIN-Campus {} - Relevé d'un étudiant\n", uin::version());

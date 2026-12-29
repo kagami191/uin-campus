@@ -1,3 +1,3 @@
 add_executable(uin-campus main.cpp)
-target_link_libraries(uin-campus PRIVATE uin::core uincampus_options)
+target_link_libraries(uin-campus PRIVATE uin::core uincampus_options uincampus_bibliotheque)
 install(TARGETS uin-campus RUNTIME DESTINATION bin)
