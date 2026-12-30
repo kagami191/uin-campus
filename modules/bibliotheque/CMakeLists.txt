@@ -2,10 +2,12 @@ add_library(uincampus_bibliotheque
     src/Emprunt.cpp
     src/GestionnaireEmprunts.cpp
     src/Types.cpp
+        ../../src/PersistanceBibliotheque.cpp
 )
 
 target_include_directories(uincampus_bibliotheque
     PUBLIC include
+        PUBLIC ../../include
 )
 
 target_link_libraries(uincampus_bibliotheque
