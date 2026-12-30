@@ -1,6 +1,6 @@
 #include "uincampus/uincampus.hpp"
-#include "Menu.hpp"
 #include "uincampus/bibliotheque/PersistanceBibliotheque.hpp"
+#include "Menu.hpp"
 #include <exception>
 #include <filesystem>
 #include <iostream>
